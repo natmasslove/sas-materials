@@ -559,41 +559,6 @@
 </tbody>
 </table></div>
 <p>Примеры. Сверху — формулировка, как её дают stakeholders. В таблице — тот же requirement как scenario.</p>
-<p><strong>Modifiability.</strong> «Изменения в UI должны выходить быстро».</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Часть</th>
-<th>Значение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Source of stimulus</td>
-<td>Разработчик</td>
-</tr>
-<tr>
-<td>Stimulus</td>
-<td>Хочет изменить UI</td>
-</tr>
-<tr>
-<td>Environment</td>
-<td>Design time</td>
-</tr>
-<tr>
-<td>Artifact</td>
-<td>Код</td>
-</tr>
-<tr>
-<td>Response</td>
-<td>Изменение сделано, побочных эффектов нет</td>
-</tr>
-<tr>
-<td>Response measure</td>
-<td>Изменение на staging за 3 часа</td>
-</tr>
-</tbody>
-</table></div>
 <p><strong>Availability.</strong> «Платежи должны работать всегда».</p>
 <div class="table"><table>
 <thead>
@@ -698,43 +663,7 @@
 <td>Response time остаётся в прежних пределах. Стоимость на одного пользователя растёт не больше чем на 10%</td>
 </tr>
 </tbody>
-</table></div>
-<p><strong>Security.</strong> «Учётные записи должны быть защищены».</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Часть</th>
-<th>Значение</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Source of stimulus</td>
-<td>Внешний неавторизованный субъект</td>
-</tr>
-<tr>
-<td>Stimulus</td>
-<td>Подбирает пароль к учётной записи</td>
-</tr>
-<tr>
-<td>Environment</td>
-<td>Обычная работа</td>
-</tr>
-<tr>
-<td>Artifact</td>
-<td>Сервис аутентификации</td>
-</tr>
-<tr>
-<td>Response</td>
-<td>Блокирует учётную запись, пишет событие в audit log, уведомляет владельца</td>
-</tr>
-<tr>
-<td>Response measure</td>
-<td>Блокировка после 5 неудачных попыток. В audit log попадает 100% попыток</td>
-</tr>
-</tbody>
-</table></div>
-<p>Что даёт каждая часть:</p>
+</table></div><p>Что даёт каждая часть:</p>
 <div class="table"><table>
 <thead>
 <tr>
