@@ -868,6 +868,371 @@
 </table></div>
 <p>Если ASR с оценкой (H, H) очень много, причин две: приоритизация сделана неверно, или система в заданных рамках недостижима. Оба вывода нужно донести до stakeholders до начала дизайна.</p>
 <p>В какой узел класть ASR. Пример: «система выдерживает DDoS-атаку». Атака бьёт по availability и performance, но ASR относится к security: защита от атаки — задача security. Правило: узел выбирают по тому quality attribute, который отвечает за response, а не по тому, что пострадает.</p><h3>6. Ключевые quality attributes: как измерять</h3>
+<p>Response measure в scenario требует числа. Чтобы назвать число, нужно знать, чем каждый quality attribute измеряют. Quality attributes известно больше 80. Большинство архитектур определяют пять.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Quality attribute</th>
+<th>О чём</th>
+<th>Чем измеряют</th>
+<th>Как достигать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Время: способность системы уложиться в требования по времени</td>
+<td>Response time, latency, throughput</td>
+<td>Модуль 7</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Рост: способность принять больше нагрузки без потери performance</td>
+<td>Те же метрики performance при росте нагрузки. Стоимость на единицу нагрузки</td>
+<td>Модуль 7</td>
+</tr>
+<tr>
+<td>Fault-tolerance</td>
+<td>Отказы: способность работать, когда часть системы сломана</td>
+<td>Failure rate, MTTF, MTTD, MTTR, MTBF</td>
+<td>Модуль 7</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Готовность: система на месте и работает, когда она нужна</td>
+<td>Процент времени («девятки»), RTO, RPO</td>
+<td>Модуль 7</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Защита данных от тех, кому доступ не разрешён, при доступе для тех, кому разрешён</td>
+<td>Confidentiality, integrity, availability. Проверка чаще «да / нет»</td>
+<td>Модуль 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>В этом модуле — только как сформулировать и измерить. Tactics и паттерны — в модулях 7 и 8.</p>
+<p><strong>Performance.</strong> Эти термины часто путают:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Что это</th>
+<th>Единица</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>Задержка между стимулом и началом реакции. Время «в пути»</td>
+<td>мс</td>
+</tr>
+<tr>
+<td>Processing time</td>
+<td>Время, которое система тратит на обработку запроса</td>
+<td>мс</td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>Полное время от запроса пользователя до ответа. Response time = latency + processing time</td>
+<td>мс, с</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Сколько система обрабатывает за единицу времени</td>
+<td>Запросы в секунду, транзакции в секунду</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>Максимальная пропускная способность канала связи. Потолок для throughput</td>
+<td>бит/с</td>
+</tr>
+</tbody>
+</table></div>
+<p>Два замечания. Слово «транзакция» нужно определить: техническая или бизнес-транзакция — разница в числах на порядок. Число без условия нагрузки не имеет смысла. Виды нагрузки, для которых пишут requirement и потом тестируют:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Вид нагрузки</th>
+<th>На какой вопрос отвечает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load</td>
+<td>Как система ведёт себя при ожидаемой нагрузке?</td>
+</tr>
+<tr>
+<td>Stress</td>
+<td>Где верхний предел и что происходит за ним?</td>
+</tr>
+<tr>
+<td>Soak</td>
+<td>Выдержит ли система ожидаемую нагрузку долго?</td>
+</tr>
+<tr>
+<td>Spike</td>
+<td>Что будет при резком коротком всплеске?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scalability.</strong> Scalability — не «система быстрая», а «система остаётся быстрой, когда нагрузка растёт, и для этого достаточно добавить ресурсы». Requirement отвечает на три вопроса:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Пример ответа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Что растёт?</td>
+<td>Пользователи, запросы, объём данных, число tenants</td>
+</tr>
+<tr>
+<td>Во сколько раз и за какой срок?</td>
+<td>×3 за год. Пик ×5 от среднего</td>
+</tr>
+<tr>
+<td>Что должно остаться прежним?</td>
+<td>Response time, стоимость на одного пользователя, архитектура</td>
+</tr>
+</tbody>
+</table></div>
+<p>Способов два. Vertical: больше CPU, RAM, storage, network на одном узле. Есть потолок. Horizontal: больше узлов. Потолка нет, но требует, чтобы архитектура это позволяла.</p>
+<p><strong>Fault-tolerance.</strong> Три слова означают разное:</p>
+<pre class="mermaid">flowchart LR
+    F[Fault: дефект, причина] --&gt; E[Error: неверное состояние системы] --&gt; FL[Failure: сервис не выполняет спецификацию]
+</pre>
+<p>Faults есть в любой системе. Пока fault не проявился, он latent. Цель fault-tolerance: fault не должен дойти до failure. Главный вопрос: «что может пойти не так в этой ситуации?»</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failure rate</td>
+<td>Число отказов за единицу времени</td>
+</tr>
+<tr>
+<td>MTTF (mean time to failure)</td>
+<td>Среднее время работы от запуска до отказа</td>
+</tr>
+<tr>
+<td>MTTD (mean time to detect)</td>
+<td>Среднее время, за которое отказ обнаружен</td>
+</tr>
+<tr>
+<td>MTTR (mean time to repair)</td>
+<td>Среднее время восстановления</td>
+</tr>
+<tr>
+<td>MTBF (mean time between failures)</td>
+<td>MTBF = MTTF + MTTD + MTTR</td>
+</tr>
+</tbody>
+</table></div>
+<p>MTTD часто забывают. Система, которая чинится за 5 минут, но узнаёт об отказе через час, недоступна час и 5 минут.</p>
+<p><strong>Availability.</strong> Обычная запись — число «девяток»:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Availability</th>
+<th>Downtime в год</th>
+<th>Downtime в месяц</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99,9% (три девятки)</td>
+<td>8,8 ч</td>
+<td>44 мин</td>
+</tr>
+<tr>
+<td>99,99% (четыре)</td>
+<td>53 мин</td>
+<td>4,4 мин</td>
+</tr>
+<tr>
+<td>99,999% (пять)</td>
+<td>5,3 мин</td>
+<td>26 с</td>
+</tr>
+<tr>
+<td>99,9999% (шесть)</td>
+<td>32 с</td>
+<td>2,6 с</td>
+</tr>
+</tbody>
+</table></div>
+<p>Каждая следующая девятка уменьшает downtime в 10 раз. Стоимость растёт быстрее. Четыре девятки и выше нельзя получить ручным восстановлением: человек не успеет.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Когда считаем</th>
+<th>Формула</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>После факта</td>
+<td>Uptime / (uptime + downtime)</td>
+<td>Легко: данные есть в мониторинге</td>
+</tr>
+<tr>
+<td>Заранее</td>
+<td>MTTF / MTBF</td>
+<td>MTTF = 30 дней = 720 ч. MTTD = 1 ч, MTTR = 3 ч. MTBF = 724 ч. Availability = 720 / 724 = 99,45%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Что уточнить в requirement по availability:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Почему важно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чья availability: всей системы или одного сценария?</td>
+<td>Последовательные зависимости перемножаются: 99,9% × 99,9% = 99,8%. Система не бывает доступнее своей цепочки зависимостей</td>
+</tr>
+<tr>
+<td>Входит ли плановый downtime?</td>
+<td>В SLA провайдеров обычно не входит. Обновления и релизы нужно оговорить отдельно</td>
+</tr>
+<tr>
+<td>«Доступна, но отвечает 30 с» — это доступна?</td>
+<td>Availability связана с performance. Порог нужно записать</td>
+</tr>
+<tr>
+<td>Что с данными при отказе?</td>
+<td>RTO: за какое время сервис восстановлен. RPO: за какой период допустима потеря данных</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Security.</strong> Базовая модель — три свойства (CIA) и три дополнения:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Свойство</th>
+<th>Смысл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidentiality</td>
+<td>Данные и сервисы закрыты от неавторизованного доступа</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Данные нельзя изменить без разрешения</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Система доступна тем, кому доступ разрешён</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Сторона — та, за кого себя выдаёт</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>У стороны есть право на это действие</td>
+</tr>
+<tr>
+<td>Nonrepudiation</td>
+<td>Сторона не может отрицать совершённое действие</td>
+</tr>
+</tbody>
+</table></div>
+<p>Security плохо выражается одним числом. Requirements по ней пишут для каждого взаимодействия отдельно и проверяют как «да / нет». Метод поиска таких requirements — threat modeling, модуль 8.</p>
+<p><strong>SLI, SLO, SLA.</strong> Три уровня одного числа:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Что это</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLI (indicator)</td>
+<td>Что измеряем</td>
+<td>Доля запросов с response time ≤ 1 с</td>
+</tr>
+<tr>
+<td>SLO (objective)</td>
+<td>Цель для SLI. Внутреннее обязательство команды</td>
+<td>99% запросов за 30 дней</td>
+</tr>
+<tr>
+<td>SLA (agreement)</td>
+<td>Договор с заказчиком. Есть последствия за нарушение</td>
+<td>98%, иначе штраф</td>
+</tr>
+</tbody>
+</table></div>
+<p>Связь с модулем: response measure из scenario становится SLO. Если для него нет SLI, requirement никто не проверяет. SLO строже, чем SLA: нужен запас.</p>
+<p><strong>Оценка нагрузки.</strong> Числа для scenarios редко дают готовыми. Их выводят грубой оценкой (back-of-envelope). Точность — порядок величины, этого достаточно для выбора класса решения.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Расчёт</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Пользователи</td>
+<td>Активных в день</td>
+<td>1 млн</td>
+</tr>
+<tr>
+<td>2. Запросы в день</td>
+<td>1 млн × 10 запросов</td>
+<td>10 млн</td>
+</tr>
+<tr>
+<td>3. Средняя нагрузка</td>
+<td>10 млн / 86 400 с</td>
+<td>~115 запросов в секунду</td>
+</tr>
+<tr>
+<td>4. Пик</td>
+<td>Среднее × 5</td>
+<td>~600 запросов в секунду</td>
+</tr>
+<tr>
+<td>5. Объём данных в день</td>
+<td>10 млн записей × 1 КБ</td>
+<td>~10 ГБ</td>
+</tr>
+<tr>
+<td>6. Объём за год</td>
+<td>10 ГБ × 365</td>
+<td>~3,6 ТБ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Каждый множитель в расчёте — assumption. Его записывают и проверяют со stakeholders. Система проектируется под пик, не под среднее.</p>
+<p><strong>Остальные quality attributes.</strong> Modifiability, testability, deployability, usability, portability, monitorability, safety и десятки других. Подход тот же: выбрать те, что важны для business goals, и записать как scenario с response measure.</p>
+<div class="discuss">
+<p><strong>Обсудить</strong></p>
+<ol>
+<li>Какая availability записана для вашей системы? Посчитайте допустимый downtime в месяц. Сколько длился последний инцидент, и сколько из этого времени ушло на обнаружение?</li>
+<li>Сделайте оценку нагрузки вашей системы за пять минут: пользователи → запросы в секунду на пике → объём данных за год. Сравните с мониторингом. Какой assumption дал самую большую ошибку?</li>
+<li>Какие SLI на вашем проекте реально измеряются? Есть ли NFR, для которого SLI нет?</li>
+</ol>
+</div>
 <h3>7. Tactics и конфликты между quality attributes</h3>
 <h2>Пример: Data Engineering</h2>
 <h2>Типовые ошибки</h2>
