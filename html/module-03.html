@@ -15,6 +15,122 @@
 <h2>Зачем</h2>
 <h2>Ключевые идеи</h2>
 <h3>1. Quality attributes и non-functional requirements</h3>
+<p>Functional requirements можно выполнить полностью и всё равно провалить проект. Функции не определяют архитектуру: один и тот же набор функций можно построить десятком разных способов. Выбор между ними задают quality attribute requirements и constraints. Это главный фокус архитектора.</p>
+<pre class="mermaid">flowchart TB
+    R[Requirements] --&gt; FR[Functional requirements]
+    R --&gt; NFR[Non-functional requirements]
+    NFR --&gt; QAR[Quality attribute requirements]
+    NFR --&gt; C[Constraints]
+</pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Вид</th>
+<th>Что задаёт</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional requirements</td>
+<td>Что система делает и как реагирует на стимул во время работы</td>
+<td>Кнопка «Отправить» переводит заявку в очередь на согласование</td>
+</tr>
+<tr>
+<td>Quality attribute requirements</td>
+<td>Насколько хорошо система это делает. Уточнение к функции или к продукту в целом</td>
+<td>Вход пользователя занимает не больше 1 с</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>Решение, которое уже принято за вас. Design decision с нулём степеней свободы</td>
+<td>Только стек одного заданного вендора. Команду нельзя расширить</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quality attribute (QA) — измеримое или тестируемое свойство системы. Оно показывает, насколько хорошо система отвечает потребностям stakeholders. Примеры: performance, availability.</p>
+<p>QA не живут сами по себе: они уточняют functional requirements. Одна функция «пользователь нажал кнопку — открылся диалог» получает несколько уточнений:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Quality attribute</th>
+<th>Уточнение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Диалог открывается быстрее 1 с</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Диалог открывается в 99,9% случаев</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Кнопку может нажать пользователь со screen reader</td>
+</tr>
+</tbody>
+</table></div>
+<p>Constraints бывают четырёх видов:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Вид constraint</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Время и бюджет</td>
+<td>Запуск до начала сезона. Бюджет зафиксирован</td>
+</tr>
+<tr>
+<td>Технологии</td>
+<td>Заданный стек, заданная СУБД</td>
+</tr>
+<tr>
+<td>Люди</td>
+<td>В команде нет опыта с нужной технологией</td>
+</tr>
+<tr>
+<td>Организация</td>
+<td>Политики заказчика, регуляторные правила, структура команд</td>
+</tr>
+</tbody>
+</table></div>
+<p>О терминах. «Non-functional requirements» — зонтичный термин: quality attribute requirements + constraints. Термин часто критикуют: performance может быть главной «функцией» системы. Встречаются синонимы: quality attribute requirements, quality of service requirements. Какой термин в ходу, зависит от контекста проекта. В шаге framework оставляем название NFR.</p>
+<p>У functional requirements есть понятный путь: backlog → user story → acceptance. У QA requirements такого пути по умолчанию нет. Варианты, где их держать:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Место</th>
+<th>Когда подходит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceptance criteria в user story</td>
+<td>QA requirement относится к одной функции</td>
+</tr>
+<tr>
+<td>Definition of Done</td>
+<td>QA requirement относится ко всем функциям</td>
+</tr>
+<tr>
+<td>Отдельный элемент backlog</td>
+<td>Нужна отдельная работа: нагрузочный тест, failover</td>
+</tr>
+<tr>
+<td>Constraint на backlog</td>
+<td>Требование ограничивает все будущие решения</td>
+</tr>
+<tr>
+<td>Technical debt</td>
+<td>QA requirement известен, но отложен. Худший вариант: долг растёт молча</td>
+</tr>
+</tbody>
+</table></div>
 <div class="case">
 <p><strong>Практический пример</strong></p>
 <p>Non-functional requirements для ЕРИП.</p>
@@ -23,6 +139,8 @@
 <p><strong>Обсудить</strong></p>
 <ol>
 <li>Чем отличаются non-functional requirements ЕРИП Беларусь и ЕРИП Индия?</li>
+<li>Возьмите одну user story из вашего backlog. Какие quality attributes её уточняют? Где они записаны?</li>
+<li>Назовите один constraint вашего проекта. Кто его задал? Что в архитектуре было бы другим без него?</li>
 </ol>
 </div>
 <h3>2. ASR</h3>
@@ -36,5 +154,10 @@
 <h2>Подготовить к следующему модулю</h2>
 </main>
 <nav><a href="index.html">← Все модули</a> <a href="module-02.html">‹ Назад</a></nav>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.esm.min.mjs";
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "default" });
+</script>
 </body>
 </html>
