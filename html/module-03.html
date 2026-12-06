@@ -523,8 +523,6 @@
 <th>Часть</th>
 <th>Вопрос</th>
 <th>Given / When / Then</th>
-<th>Пример: modifiability</th>
-<th>Пример: availability</th>
 </tr>
 </thead>
 <tbody>
@@ -532,43 +530,207 @@
 <td>Source of stimulus</td>
 <td>Кто или что вызывает событие? Человек, система, таймер</td>
 <td>Given</td>
-<td>Разработчик</td>
-<td>Инфраструктура</td>
 </tr>
 <tr>
 <td>Stimulus</td>
 <td>Что происходит?</td>
 <td>When</td>
-<td>Хочет изменить UI</td>
-<td>Отказ одного узла базы данных</td>
 </tr>
 <tr>
 <td>Environment</td>
 <td>В каком состоянии система? Норма, пик, перегрузка, отказ</td>
 <td>Given</td>
-<td>Design time</td>
-<td>Пиковая нагрузка</td>
 </tr>
 <tr>
 <td>Artifact</td>
 <td>На что направлено событие? Вся система или её часть</td>
 <td>Given</td>
-<td>Код</td>
-<td>Сервис приёма платежей</td>
 </tr>
 <tr>
 <td>Response</td>
 <td>Что система делает в ответ?</td>
 <td>Then</td>
-<td>Изменение сделано, побочных эффектов нет</td>
-<td>Переключение на реплику. Подтверждённые платежи не потеряны</td>
 </tr>
 <tr>
 <td>Response measure</td>
 <td>По какому числу проверить?</td>
 <td>Then</td>
+</tr>
+</tbody>
+</table></div>
+<p>Примеры. Сверху — формулировка, как её дают stakeholders. В таблице — тот же requirement как scenario.</p>
+<p><strong>Modifiability.</strong> «Изменения в UI должны выходить быстро».</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of stimulus</td>
+<td>Разработчик</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>Хочет изменить UI</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Design time</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Код</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Изменение сделано, побочных эффектов нет</td>
+</tr>
+<tr>
+<td>Response measure</td>
 <td>Изменение на staging за 3 часа</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Availability.</strong> «Платежи должны работать всегда».</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of stimulus</td>
+<td>Инфраструктура</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>Отказ одного узла базы данных</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Пиковая нагрузка</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Сервис приёма платежей</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Переключение на реплику. Подтверждённые платежи не потеряны</td>
+</tr>
+<tr>
+<td>Response measure</td>
 <td>Сервис снова принимает платежи за 30 с</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Performance.</strong> «Поиск должен быть быстрым».</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of stimulus</td>
+<td>Пользователи сайта</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>500 поисковых запросов в секунду</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Пиковая нагрузка</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Сервис поиска</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Возвращает первую страницу результатов</td>
+</tr>
+<tr>
+<td>Response measure</td>
+<td>Response time ≤ 1 с (p95)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Scalability.</strong> «Система должна расти вместе с бизнесом».</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of stimulus</td>
+<td>Бизнес: выход в новый регион</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>Число пользователей растёт в 3 раза за квартал</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Production, без остановки сервиса</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Вся система</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Добавляются узлы. Архитектура и код не меняются</td>
+</tr>
+<tr>
+<td>Response measure</td>
+<td>Response time остаётся в прежних пределах. Стоимость на одного пользователя растёт не больше чем на 10%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Security.</strong> «Учётные записи должны быть защищены».</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of stimulus</td>
+<td>Внешний неавторизованный субъект</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>Подбирает пароль к учётной записи</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Обычная работа</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Сервис аутентификации</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Блокирует учётную запись, пишет событие в audit log, уведомляет владельца</td>
+</tr>
+<tr>
+<td>Response measure</td>
+<td>Блокировка после 5 неудачных попыток. В audit log попадает 100% попыток</td>
 </tr>
 </tbody>
 </table></div>
