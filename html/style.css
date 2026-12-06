@@ -44,6 +44,6 @@ pre.mermaid { text-align: center; overflow-x: auto; margin: 1.2em 0; }
 .case { margin: 1.2em 0; padding: 8px 16px; background: var(--case-bg); border-left: 4px solid #bf8700; }
 .case p { margin: 0.3em 0; }
 .discuss p { margin: 0.3em 0; }
-.discuss ol { margin: 0.3em 0; padding-left: 1.4em; }
+.discuss ol, .case ol { margin: 0.3em 0; padding-left: 1.4em; }
 .toc { padding-left: 1.2em; font-size: 1.1em; }
 .toc li { margin: 0.4em 0; }
