@@ -718,6 +718,163 @@
 </ol>
 </div>
 <h3>5. Utility tree и приоритизация</h3>
+<p>После сбора есть десятки scenarios. Выполнить все одинаково хорошо нельзя: не хватит бюджета, и часть из них конфликтует. Utility tree — способ записать ASR в одной структуре и решить, какие из них ведут архитектуру.</p>
+<p>Как строить:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Что записать</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Корень</td>
+<td>Слово «Utility»: общая полезность системы</td>
+<td>Utility</td>
+</tr>
+<tr>
+<td>2. Quality attributes</td>
+<td>Главные QA, которые система должна показать</td>
+<td>Performance</td>
+</tr>
+<tr>
+<td>3. Refinement</td>
+<td>Уточнение QA: какой его аспект важен</td>
+<td>Response time</td>
+</tr>
+<tr>
+<td>4. ASR</td>
+<td>Конкретный scenario под этим уточнением</td>
+<td>Поиск отвечает за ≤ 1 с (p95) на пике</td>
+</tr>
+<tr>
+<td>5. Оценка</td>
+<td>Два значения для каждого ASR: business value и architectural impact</td>
+<td>(H, H)</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">flowchart LR
+    U[Utility] --&gt; P[Performance]
+    U --&gt; A[Availability]
+    U --&gt; S[Scalability]
+    P --&gt; P1[Response time]
+    A --&gt; A1[Отказ узла]
+    A --&gt; A2[Отказ региона]
+    S --&gt; S1[Рост пользователей]
+    P1 --&gt; P1a["Поиск ≤ 1 с (p95) на пике (H, M)"]
+    A1 --&gt; A1a["Приём платежей восстановлен за 30 с (H, H)"]
+    A2 --&gt; A2a["Переключение на другой регион за 1 мин (L, H)"]
+    S1 --&gt; S1a["×3 за квартал без изменения архитектуры (M, H)"]
+</pre>
+<p>Дерево удобно на доске, во время обсуждения. Для работы и хранения тот же результат проще вести таблицей:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Quality attribute</th>
+<th>Refinement</th>
+<th>ASR</th>
+<th>Business value</th>
+<th>Architectural impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Response time</td>
+<td>Поиск ≤ 1 с (p95) на пике</td>
+<td>H</td>
+<td>M</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Отказ узла</td>
+<td>Приём платежей восстановлен за 30 с</td>
+<td>H</td>
+<td>H</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Отказ региона</td>
+<td>Переключение на другой регион за 1 мин</td>
+<td>L</td>
+<td>H</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Рост пользователей</td>
+<td>×3 за квартал без изменения архитектуры</td>
+<td>M</td>
+<td>H</td>
+</tr>
+</tbody>
+</table></div>
+<p>Шкалы оценки:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Значение</th>
+<th>Business value</th>
+<th>Architectural impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>Must have. Без этого проект провален</td>
+<td>Существенно меняет архитектуру</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Важно, но отсутствие не ведёт к провалу</td>
+<td>Меняет архитектуру частично</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Nice to have. Больших затрат не стоит</td>
+<td>Почти не влияет на архитектуру</td>
+</tr>
+</tbody>
+</table></div>
+<p>Оценки дают разные люди. Business value — stakeholders. Architectural impact — архитектор. Если обе оценки ставит архитектор, первая — догадка.</p>
+<p>Что делать с результатом:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Оценка (value, impact)</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(H, H)</td>
+<td>Главный фокус. С этих ASR начинается дизайн</td>
+</tr>
+<tr>
+<td>(H, L)</td>
+<td>Сделать. Отдельного внимания архитектора не требует</td>
+</tr>
+<tr>
+<td>(L, H)</td>
+<td>Обсудить со stakeholder: дорого и малоценно. Кандидат на ослабление или отказ</td>
+</tr>
+<tr>
+<td>(L, L)</td>
+<td>Отложить</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если ASR с оценкой (H, H) очень много, причин две: приоритизация сделана неверно, или система в заданных рамках недостижима. Оба вывода нужно донести до stakeholders до начала дизайна.</p>
+<p>В какой узел класть ASR. Пример: «система выдерживает DDoS-атаку». Атака бьёт по availability и performance, но ASR относится к security: защита от атаки — задача security. Правило: узел выбирают по тому quality attribute, который отвечает за response, а не по тому, что пострадает.</p>
+<div class="discuss">
+<p><strong>Обсудить</strong></p>
+<ol>
+<li>Постройте маленький utility tree вашего проекта: три quality attributes, по одному ASR на каждый. Поставьте обе оценки. Кто на проекте может подтвердить business value?</li>
+<li>Есть ли на вашем проекте requirement с оценкой (L, H)? Знает ли stakeholder, сколько он стоит?</li>
+</ol>
+</div>
 <h3>6. Ключевые quality attributes: как измерять</h3>
 <h3>7. Tactics и конфликты между quality attributes</h3>
 <h2>Пример: Data Engineering</h2>
