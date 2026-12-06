@@ -307,6 +307,205 @@
 </ol>
 </div>
 <h3>3. Откуда брать ASR</h3>
+<p>Архитектор не ждёт, пока requirements «будут готовы». Готовыми ASR не приходят. Причины:</p>
+<ul>
+<li>Stakeholders видят функции домена и говорят о них. ASR они считают техническим вопросом вне своей зоны.</li>
+<li>Документов нет, или они неполные, или устарели. Большинство ASR в них не записано.</li>
+<li>Техники сбора функций известны всем. Техники сбора ASR известны хуже.</li>
+</ul>
+<p>Поэтому ASR нужно добывать. Способы:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Что даёт</th>
+<th>Ограничение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Документы и существующие requirements</td>
+<td>Быстрый старт без участия stakeholders</td>
+<td>ASR там мало, и они спрятаны в описаниях функций</td>
+</tr>
+<tr>
+<td>Business goals</td>
+<td>Причину каждого requirement. ASR, о которых никто не сказал</td>
+<td>Goals нужно знать. См. модуль 2</td>
+</tr>
+<tr>
+<td>Интервью stakeholders: вопросники и чек-листы</td>
+<td>Числа и приоритеты из первых рук</td>
+<td>Нужен доступ к правильным людям и готовый список вопросов</td>
+</tr>
+<tr>
+<td>QA scenarios</td>
+<td>Точную, проверяемую формулировку</td>
+<td>Это формат записи, не источник. См. идею 4</td>
+</tr>
+<tr>
+<td>Quality Attribute Workshop (QAW)</td>
+<td>Согласованный и приоритизированный список от всех stakeholders сразу</td>
+<td>Дорого: все ключевые люди в одной комнате</td>
+</tr>
+</tbody>
+</table></div>
+<p>Процесс для любого способа один:</p>
+<pre class="mermaid">flowchart LR
+    A[Capture: собрать] --&gt; B[Categorize: разложить по видам]
+    B --&gt; C[Refine: уточнить до числа и условия]
+    C --&gt; D[Prioritize]
+    C -- новые вопросы --&gt; A
+</pre>
+<p><strong>От business goals.</strong> Business goal порождает requirements всех видов. Часть из них становится ASR. Часть решается без архитектуры вообще:</p>
+<pre class="mermaid">flowchart LR
+    BG[Business goals] --&gt; FR[Functional requirements]
+    BG --&gt; QAR[Quality attribute requirements]
+    BG --&gt; C[Constraints]
+    BG --&gt; NA[Non-architectural solutions]
+    FR --&gt; ASR[ASR]
+    QAR --&gt; ASR
+    C --&gt; ASR
+</pre>
+<p>Non-architectural solution: цель достигается без разработки. Пример: пользователям нужен удобный редактор текста → купить лицензию на готовый редактор, а не строить свой. Solution architect отвечает за business goal, а не за то, чтобы был написан код.</p>
+<p>Категории business goals помогают не пропустить источник ASR. Их удобно использовать как чек-лист вопросов:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Категория business goal</th>
+<th>Какие ASR часто даёт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Рост и непрерывность организации</td>
+<td>Availability, scalability</td>
+</tr>
+<tr>
+<td>Финансовые цели</td>
+<td>Constraints по стоимости, time to market</td>
+</tr>
+<tr>
+<td>Позиция на рынке</td>
+<td>Time to market, performance относительно конкурентов</td>
+</tr>
+<tr>
+<td>Улучшение бизнес-процессов</td>
+<td>Интеграции, modifiability</td>
+</tr>
+<tr>
+<td>Качество и репутация продукта</td>
+<td>Reliability, usability, testability</td>
+</tr>
+<tr>
+<td>Ответственность перед государством и акционерами</td>
+<td>Регуляторные constraints, аудит</td>
+</tr>
+<tr>
+<td>Ответственность перед обществом</td>
+<td>Security, privacy, расход ресурсов</td>
+</tr>
+<tr>
+<td>Ответственность перед сотрудниками</td>
+<td>Constraints по навыкам команды и нагрузке на эксплуатацию</td>
+</tr>
+<tr>
+<td>Личные цели stakeholders</td>
+<td>Скрытые constraints: «хочу новую технологию», «хочу успех к дате»</td>
+</tr>
+<tr>
+<td>Изменения во внешней среде</td>
+<td>Modifiability: что в goals может измениться</td>
+</tr>
+</tbody>
+</table></div>
+<p>Система должна отвечать business goals, а не requirements. Пример провала при выполненных requirements:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Что произошло</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement</td>
+<td>Торговая система проводит транзакцию за 0,5 с</td>
+</tr>
+<tr>
+<td>Откуда число</td>
+<td>Конкуренты на момент написания spec: 0,6 с</td>
+</tr>
+<tr>
+<td>Результат</td>
+<td>Через полгода система готова, requirement выполнен</td>
+</tr>
+<tr>
+<td>Провал</td>
+<td>За это время конкурент вышел с 0,4 с. Goal был «быть быстрее конкурентов», а не «0,5 с»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вывод: рядом с каждым ASR записывать источник и business goal. Тогда понятно, кого спросить и когда requirement перестал быть верным.</p>
+<p><strong>Интервью stakeholders.</strong> Два правила:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Правило</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вести полный список архитектурных requirements. К каждому — один или несколько вопросов</td>
+<td>Не зависеть от того, о чём stakeholder вспомнит сам</td>
+</tr>
+<tr>
+<td>Показывать stakeholder последствия каждого варианта ответа</td>
+<td>На вопрос «какая нужна availability?» ответ всегда «максимальная». На вопрос «99,9% за X или 99,99% за 5X?» ответ другой</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>QAW.</strong> Workshop со stakeholders до того, как архитектура создана. Цель: найти главные quality attribute requirements, записать их как scenarios и приоритизировать. Есть три размера:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Формат</th>
+<th>Время с заказчиком</th>
+<th>Шаги</th>
+<th>Когда подходит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QAW (SEI)</td>
+<td>1–2 дня</td>
+<td>Введение → business presentation → architectural plan → architectural drivers → brainstorming → consolidation → prioritization → refinement</td>
+<td>Большая система, сложные requirements. Трудно организовать: нужны все ключевые stakeholders одновременно</td>
+</tr>
+<tr>
+<td>Mini-QAW</td>
+<td>4–8 часов</td>
+<td>Введение → brainstorming → consolidation → prioritization. Refinement — после встречи</td>
+<td>Средний размер. Проще собрать людей</td>
+</tr>
+<tr>
+<td>Nano-QAW</td>
+<td>2–4 часа</td>
+<td>Архитектор сам предполагает business goals и drivers → проверяет с заказчиком → предполагает QA и метрики → проверяет с заказчиком</td>
+<td>Малый масштаб, простой домен. Сильно зависит от опыта архитектора</td>
+</tr>
+</tbody>
+</table></div>
+<p>Правило выбора: чем больше impact системы и сложнее requirements, тем больше формат. Подготовка и отчёт в это время не входят.</p>
+<div class="discuss">
+<p><strong>Обсудить</strong></p>
+<ol>
+<li>Как ASR попали в ваш проект: из документа, от stakeholder, или команда вывела их сама? Какой ASR нашли позже всех и почему?</li>
+<li>Возьмите один NFR вашего проекта с числом. Откуда это число и какой business goal за ним стоит? Верно ли оно сегодня?</li>
+<li>Какой формат QAW реален с вашим заказчиком? Кого бы вы позвали?</li>
+</ol>
+</div>
 <h3>4. QA scenario</h3>
 <h3>5. Utility tree и приоритизация</h3>
 <h3>6. Ключевые quality attributes: как измерять</h3>
