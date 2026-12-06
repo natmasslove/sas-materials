@@ -270,6 +270,30 @@
 </tr>
 </tbody>
 </table></div>
+<p>Пример для data-платформы: freshness — время от события в источнике до появления данных на dashboard. ASR здесь не само число, а переход через порог:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Класс решения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Часы</td>
+<td>Batch</td>
+</tr>
+<tr>
+<td>Минуты</td>
+<td>Micro-batch</td>
+</tr>
+<tr>
+<td>Секунды</td>
+<td>Streaming: другой стек, другая стоимость</td>
+</tr>
+</tbody>
+</table></div>
+<p>«24 часа → 12 часов» архитектуру не меняет. «1 час → 10 секунд» меняет полностью. «Real-time» от stakeholder ещё не requirement: нужно число и решение, которое по dashboard принимают.</p>
 <div class="discuss">
 <p><strong>Обсудить</strong></p>
 <ol>
