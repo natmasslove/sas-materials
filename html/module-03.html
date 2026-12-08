@@ -1267,10 +1267,42 @@
 <tr>
 <td>Пример</td>
 <td>Держать копию данных</td>
-<td>Leader–follower replication: копия данных + обнаружение отказа + переключение. Цена известна заранее: задержка репликации</td>
+<td>Leader–follower replication</td>
 </tr>
 </tbody>
 </table></div>
+<p>Три простых patterns, разложенные на tactics:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Ради какого quality attribute</th>
+<th>Tactics внутри</th>
+<th>Встроенный trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leader–follower replication</td>
+<td>Availability</td>
+<td>Копия данных. Heartbeat для обнаружения отказа. Переключение на копию</td>
+<td>Задержка репликации: чтение с копии может вернуть старые данные. Cost второго узла</td>
+</tr>
+<tr>
+<td>Cache-aside</td>
+<td>Performance</td>
+<td>Копия данных в памяти. Срок жизни копии (TTL)</td>
+<td>Данные в кэше могут быть устаревшими. Инвалидация усложняет код</td>
+</tr>
+<tr>
+<td>API gateway</td>
+<td>Security</td>
+<td>Единая точка входа. Аутентификация вызывающей стороны. Ограничение частоты запросов</td>
+<td>Лишний сетевой переход: response time растёт. Gateway — единая точка отказа</td>
+</tr>
+</tbody>
+</table></div>
+<p>Одна и та же tactic входит в разные patterns: «копия данных» есть и в replication, и в cache-aside. Цель разная, цена похожая: копия отстаёт от оригинала.</p>
 <p>Вывод для практики: готовый pattern приносит свои trade-offs вместе с пользой. Чтобы их увидеть, pattern полезно разложить на tactics и спросить про каждую: какой response она улучшает и чем за это платим.</p>
 <p>Quality attributes не изолированы. Tactic улучшает один quality attribute и почти всегда двигает другие, в плюс или в минус:</p>
 <div class="table"><table>
@@ -1327,9 +1359,7 @@
 <div class="discuss">
 <p><strong>Обсудить</strong></p>
 <ol>
-<li>Вспомните одно решение на вашем проекте, принятое ради одного quality attribute: кэш, реплика, шифрование. Какой другой quality attribute стал хуже? Это знали заранее или обнаружили потом?</li>
-<li>Возьмите два NFR вашего проекта с высоким приоритетом. Конфликтуют ли они? Кто решил, какой важнее, и где это записано?</li>
-</ol>
+<li>Вспомните одно решение на вашем проекте, принятое ради одного quality attribute: кэш, реплика, шифрование. Какой другой quality attribute стал хуже? Это знали заранее или обнаружили потом?</li></ol>
 </div>
 <h2>Типовые ошибки</h2>
 <div class="table"><table>
