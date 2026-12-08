@@ -11,7 +11,7 @@
 <main>
 <h1>Модуль 3. NFR</h1>
 <p>Шаги framework: 3 NFR.</p>
-<p><em>Черновик: не дописана секция 7.</em></p>
+<p><em>Черновик: не дописаны разделы «Зачем» и «Подготовить к следующему модулю».</em></p>
 <h2>Зачем</h2>
 <h2>Ключевые идеи</h2>
 <h3>1. Quality attributes и non-functional requirements</h3>
@@ -1234,6 +1234,103 @@
 </ol>
 </div>
 <h3>7. Tactics и конфликты между quality attributes</h3>
+<p>QA scenario говорит, какой response нужен. Как его получить, решает архитектор. Tactic — design decision, которое влияет на response системы по одному quality attribute.</p>
+<pre class="mermaid">flowchart LR
+    S[Stimulus] --&gt; T[Tactics: управляют response]
+    T --&gt; R[Response]
+</pre>
+<p>Tactic — не то же самое, что pattern:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tactic</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Фокус</td>
+<td>Один response одного quality attribute</td>
+<td>Типовая задача целиком</td>
+</tr>
+<tr>
+<td>Trade-offs</td>
+<td>Внутри tactic их нет. Их видит и контролирует архитектор</td>
+<td>Уже встроены в pattern</td>
+</tr>
+<tr>
+<td>Размер</td>
+<td>«Атом»</td>
+<td>«Молекула»: несколько tactics вместе</td>
+</tr>
+<tr>
+<td>Пример</td>
+<td>Держать копию данных</td>
+<td>Leader–follower replication: копия данных + обнаружение отказа + переключение. Цена известна заранее: задержка репликации</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вывод для практики: готовый pattern приносит свои trade-offs вместе с пользой. Чтобы их увидеть, pattern полезно разложить на tactics и спросить про каждую: какой response она улучшает и чем за это платим.</p>
+<p>Quality attributes не изолированы. Tactic улучшает один quality attribute и почти всегда двигает другие, в плюс или в минус:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Усиливаем</th>
+<th>Типичное решение</th>
+<th>Что становится лучше</th>
+<th>Что становится хуже</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Кэш, денормализация</td>
+<td>Scalability</td>
+<td>Maintainability: больше состояния и кода. Актуальность данных. Стоимость</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Слои, абстракции, мелкие компоненты</td>
+<td>Testability, deployability</td>
+<td>Performance: больше вызовов и преобразований</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Шифрование, проверка прав на каждом вызове</td>
+<td>Integrity, аудит</td>
+<td>Performance. Usability: больше шагов для пользователя</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Избыточность: реплики, второй регион</td>
+<td>Fault-tolerance</td>
+<td>Стоимость. Консистентность данных. Security: больше поверхность атаки</td>
+</tr>
+<tr>
+<td>Freshness (data-платформа)</td>
+<td>Streaming вместо batch</td>
+<td>Скорость решений по данным</td>
+<td>Стоимость, сложность эксплуатации. Data quality: меньше времени на проверки до публикации</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица — не справочник, а образец вопроса. Для каждого решения вопрос один: какие ещё quality attribute requirements оно затронет?</p>
+<p>Конфликт между quality attribute requirements — не ошибка сбора. Это нормальное состояние и один из признаков ASR (см. идею 2, «targeting trade-offs»). Ошибка — конфликт не заметить или решить его молча.</p>
+<pre class="mermaid">flowchart LR
+    A["ASR с оценкой (H, H)"] --&gt; B[Tactic]
+    B --&gt; C{Затронуты другие ASR из utility tree?}
+    C -- нет --&gt; D[Принять]
+    C -- да --&gt; E[Trade-off: решить по приоритетам, записать]
+</pre>
+<p>Чем решать конфликт: приоритетами из utility tree (идея 5). Кто решает: stakeholders, архитектор показывает цену каждого варианта. Полный разбор — шаг 5 Trade-offs, модуль 9. Tactics для отдельных quality attributes — модули 7 и 8.</p>
+<div class="discuss">
+<p><strong>Обсудить</strong></p>
+<ol>
+<li>Вспомните одно решение на вашем проекте, принятое ради одного quality attribute: кэш, реплика, шифрование. Какой другой quality attribute стал хуже? Это знали заранее или обнаружили потом?</li>
+<li>Возьмите два NFR вашего проекта с высоким приоритетом. Конфликтуют ли они? Кто решил, какой важнее, и где это записано?</li>
+</ol>
+</div>
 <h2>Типовые ошибки</h2>
 <div class="table"><table>
 <thead>
