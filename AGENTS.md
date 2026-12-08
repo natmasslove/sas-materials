@@ -105,7 +105,7 @@
 |---|---|
 | Модули 1, 2 | Написаны (`module-01.html`, `module-02.html`). Модуль 1 расширен по референсу `Module1_Intro`. Модуль 2 = Business Architecture, написан по референсу `Module2_BusinessArchitecture`; прежняя версия (Context и business requirements) удалена, есть в git history |
 | Шпаргалка `framework.html` | Не написана |
-| Модуль 3 | Написан (`module-03.html`) по референсу `Module3_QualityAttributes_and_ASR`. Все разделы есть. Ждёт вычитки автора: в `index.html` помечен «(черновик)». Tactics для отдельных QA, threat modeling → модули 7 и 8 |
+| Модуль 3 | Написан (`module-03.html`) по референсу `Module3_QualityAttributes_and_ASR`. Все разделы есть. Tactics для отдельных QA, threat modeling → модули 7 и 8 |
 | Модули 4–10 | Не написаны |
 
 Следующий шаг: ждать отзыв автора по модулям 1–2. Правки стиля из отзыва применить к остальным модулям и записать сюда.
