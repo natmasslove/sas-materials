@@ -6,6 +6,8 @@
   --soft: #f6f8fa;
   --link: #0969da;
   --case-bg: #fbefd0;
+  --good-bg: #dafbe1;
+  --bad-bg: #ffebe9;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -16,6 +18,8 @@
     --soft: #151b23;
     --link: #4493f8;
     --case-bg: #3b2f14;
+    --good-bg: #12261e;
+    --bad-bg: #2d1619;
   }
 }
 * { box-sizing: border-box; }
@@ -38,6 +42,8 @@ h3 { font-size: 1.1em; margin-top: 1.6em; }
 table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
 th { background: var(--soft); }
+th.good { background: var(--good-bg); }
+th.bad { background: var(--bad-bg); }
 code { background: var(--soft); padding: 0.15em 0.35em; border-radius: 4px; font-size: 0.9em; }
 pre.mermaid { text-align: center; overflow-x: auto; margin: 1.2em 0; }
 .discuss { margin: 1.2em 0; padding: 8px 16px; background: var(--soft); border-left: 4px solid var(--link); }
