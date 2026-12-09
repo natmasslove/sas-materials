@@ -106,7 +106,7 @@
 | Модули 1, 2 | Написаны (`module-01.html`, `module-02.html`). Модуль 1 расширен по референсу `Module1_Intro`. Модуль 2 = Business Architecture, написан по референсу `Module2_BusinessArchitecture`; прежняя версия (Context и business requirements) удалена, есть в git history |
 | Шпаргалка `framework.html` | Не написана |
 | Модуль 3 | Написан (`module-03.html`) по референсу `Module3_QualityAttributes_and_ASR`. Все разделы есть. Tactics для отдельных QA, threat modeling → модули 7 и 8 |
-| Модуль 4 | Каркас (`module-04.html`): заголовки разделов и 8 ключевых идей по референсу `Module4_ArchStyles_and_Patterns`, текста нет. Из референса вынесено: REST, integration patterns → модуль 6; CQRS → модуль 5; stateful / stateless, fault tolerance patterns → модуль 7; infrastructure, release patterns → модуль 8 |
+| Модуль 4 | Каркас (`module-04.html`): заголовки разделов и 16 ключевых идей по референсу `Module4_ArchStyles_and_Patterns`, текста нет. Решение автора 2026-12-09: все темы референса остаются в модуле 4 (включая REST, CQRS, integration patterns, fault tolerance patterns, infrastructure, release patterns). В модулях 5–8 эти темы не повторять, давать ссылку на модуль 4 |
 | Модули 5–10 | Не написаны |
 
 Следующий шаг: ждать отзыв автора по модулям 1–2. Правки стиля из отзыва применить к остальным модулям и записать сюда.
